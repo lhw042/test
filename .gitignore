@@ -1,0 +1,9 @@
+.DS_Store
+output/
+
+# This repository deploys review-card-studio. Keep the older standalone demo out
+# of the deployment commit unless you intentionally want to publish it.
+/app.js
+/index.html
+/styles.css
+/assets/

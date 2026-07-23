@@ -1,0 +1,16 @@
+.env
+data/cards.json
+data/inbox-settings.json
+public/generated/*
+!public/generated/.gitkeep
+inbox/*
+!inbox/.gitkeep
+!inbox/done/
+inbox/done/*
+!inbox/done/.gitkeep
+!inbox/failed/
+inbox/failed/*
+!inbox/failed/.gitkeep
+node_modules/
+.DS_Store
+启动日志.txt

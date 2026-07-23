@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>数据提取复习卡基础版</title>
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --paper: #ffffff;
+        --ink: #172033;
+        --muted: #637083;
+        --line: #dfe7f0;
+        --purple: #6a55f2;
+        --purple-dark: #352a90;
+        --green: #16b96f;
+        --green-soft: #e8fbf2;
+        --red: #f04b4b;
+        --red-soft: #fff0f0;
+        --amber: #f7b731;
+        --blue-soft: #eef5ff;
+        --shadow: 0 22px 70px rgba(33, 43, 69, 0.13);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at top left, rgba(106, 85, 242, 0.13), transparent 34%),
+          linear-gradient(180deg, #fbfcff 0%, var(--bg) 100%);
+        color: var(--ink);
+        font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      main {
+        width: min(100%, 1120px);
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .study-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 0.88fr) minmax(360px, 1.12fr);
+        min-height: calc(100vh - 48px);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .question-pane {
+        display: grid;
+        align-content: start;
+        gap: 18px;
+        padding: 28px;
+        background: #fbfcff;
+        border-right: 1px solid var(--line);
+      }
+
+      .tag {
+        width: fit-content;
+        padding: 7px 11px;
+        border-radius: 8px;
+        background: var(--purple);
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(26px, 3.4vw, 44px);
+        line-height: 1.2;
+        letter-spacing: 0;
+      }
+
+      .stem {
+        display: grid;
+        gap: 12px;
+      }
+
+      .choices {
+        display: grid;
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .choice {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        align-items: center;
+        gap: 12px;
+        min-height: 64px;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .letter {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid #d8dee8;
+        color: var(--muted);
+        font-weight: 900;
+      }
+
+      .choice.wrong {
+        border-color: rgba(240, 75, 75, 0.35);
+        background: var(--red-soft);
+        color: var(--red);
+      }
+
+      .choice.wrong .letter {
+        border-color: var(--red);
+        background: var(--red);
+        color: #ffffff;
+      }
+
+      .choice.right {
+        border-color: rgba(22, 185, 111, 0.4);
+        background: var(--green-soft);
+        color: #09995a;
+      }
+
+      .choice.right .letter {
+        border-color: var(--green);
+        background: var(--green);
+        color: #ffffff;
+      }
+
+      .answer-strip {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        overflow: hidden;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #ffffff;
+      }
+
+      .answer-strip div {
+        display: grid;
+        gap: 2px;
+        padding: 16px;
+        text-align: center;
+      }
+
+      .answer-strip div:first-child {
+        border-right: 1px solid var(--line);
+      }
+
+      .answer-strip span {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .answer-strip strong {
+        font-size: 30px;
+      }
+
+      .answer-strip .right-text {
+        color: var(--green);
+      }
+
+      .answer-strip .wrong-text {
+        color: var(--red);
+      }
+
+      .card-pane {
+        display: grid;
+        grid-template-rows: auto auto minmax(260px, 1fr) auto;
+        gap: 16px;
+        padding: 28px;
+      }
+
+      .header-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 82px;
+        padding: 18px 20px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--purple), #8a79ff);
+        color: #ffffff;
+      }
+
+      .header-card h2 {
+        font-size: clamp(24px, 3vw, 38px);
+        line-height: 1.15;
+      }
+
+      .answer-badge {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: #ffffff;
+        color: var(--green);
+        font-size: 44px;
+        font-weight: 1000;
+      }
+
+      .logic-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .logic-box {
+        display: grid;
+        gap: 10px;
+        min-height: 176px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+      }
+
+      .logic-box h3 {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .logic-box p {
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.65;
+      }
+
+      .logic-box mark {
+        padding: 0 4px;
+        border-radius: 4px;
+        background: #fff2bf;
+        color: #7a5200;
+        font-weight: 900;
+      }
+
+      .kill {
+        border-color: rgba(22, 185, 111, 0.32);
+        background: var(--green-soft);
+      }
+
+      .memory-stage {
+        position: relative;
+        display: grid;
+        align-items: center;
+        min-height: 330px;
+        overflow: hidden;
+        border: 1px solid #d7e5f5;
+        border-radius: 8px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.58)),
+          radial-gradient(circle at 15% 20%, rgba(247, 183, 49, 0.22), transparent 18%),
+          linear-gradient(135deg, #eef5ff, #f7fbff);
+      }
+
+      .visual {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 150px 1fr;
+        align-items: center;
+        gap: 18px;
+        padding: 32px;
+      }
+
+      .data-pile,
+      .clean-output {
+        display: grid;
+        gap: 10px;
+        align-content: center;
+        min-height: 210px;
+      }
+
+      .data-row {
+        height: 38px;
+        border-radius: 8px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        box-shadow: 0 8px 18px rgba(36, 48, 75, 0.08);
+      }
+
+      .data-row.noise {
+        background: #fff5f5;
+        border-color: rgba(240, 75, 75, 0.35);
+      }
+
+      .data-row.useful {
+        background: #ecfff5;
+        border-color: rgba(22, 185, 111, 0.35);
+      }
+
+      .funnel {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 220px;
+      }
+
+      .funnel::before {
+        content: "";
+        width: 138px;
+        height: 150px;
+        clip-path: polygon(0 0, 100% 0, 65% 56%, 65% 100%, 35% 100%, 35% 56%);
+        background: linear-gradient(180deg, var(--purple), var(--purple-dark));
+        box-shadow: 0 18px 38px rgba(69, 52, 184, 0.28);
+      }
+
+      .funnel span {
+        position: absolute;
+        top: 58px;
+        color: #ffffff;
+        font-size: 22px;
+        font-weight: 1000;
+      }
+
+      .trash {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 7px 10px;
+        border-radius: 8px;
+        background: var(--red-soft);
+        color: var(--red);
+        font-weight: 900;
+      }
+
+      .output-card {
+        display: grid;
+        place-items: center;
+        min-height: 184px;
+        padding: 20px;
+        border: 3px solid rgba(22, 185, 111, 0.35);
+        border-radius: 8px;
+        background: #ffffff;
+        text-align: center;
+        box-shadow: 0 18px 36px rgba(26, 132, 85, 0.14);
+      }
+
+      .output-card strong {
+        color: var(--green);
+        font-size: 40px;
+      }
+
+      .output-card span {
+        margin-top: 8px;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .caption {
+        position: absolute;
+        left: 26px;
+        bottom: 20px;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      .bottom-note {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 86px;
+        padding: 18px 20px;
+        border-radius: 8px;
+        background: #152033;
+        color: #ffffff;
+        font-size: clamp(22px, 2.4vw, 34px);
+        font-weight: 1000;
+      }
+
+      .bulb {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--amber);
+        color: #322500;
+      }
+
+      @media (max-width: 920px) {
+        main {
+          padding: 12px;
+        }
+
+        .study-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .question-pane {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .logic-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .visual {
+          grid-template-columns: 1fr;
+        }
+
+        .funnel {
+          min-height: 160px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="study-shell" aria-label="数据提取复习卡基础版">
+        <aside class="question-pane">
+          <div class="stem">
+            <span class="tag">单选题 10</span>
+            <h1>原始数据过于复杂且有许多无用记录，需要进行（）。</h1>
+          </div>
+
+          <div class="choices" aria-label="选项">
+            <div class="choice wrong">
+              <span class="letter">A</span>
+              <span>数据清洗</span>
+            </div>
+            <div class="choice right">
+              <span class="letter">B</span>
+              <span>数据提取</span>
+            </div>
+            <div class="choice">
+              <span class="letter">C</span>
+              <span>数据合并</span>
+            </div>
+            <div class="choice">
+              <span class="letter">D</span>
+              <span>数据变换</span>
+            </div>
+          </div>
+
+          <div class="answer-strip">
+            <div>
+              <span>正确答案</span>
+              <strong class="right-text">B</strong>
+            </div>
+            <div>
+              <span>容易误选</span>
+              <strong class="wrong-text">A</strong>
+            </div>
+          </div>
+        </aside>
+
+        <section class="card-pane">
+          <header class="header-card">
+            <h2>从一堆原始数据里，把有用的挑出来</h2>
+            <div class="answer-badge">B</div>
+          </header>
+
+          <section class="logic-grid">
+            <article class="logic-box">
+              <h3>大白话讲透</h3>
+              <p>
+                题干说的是数据太复杂、无用记录太多。重点不是修错字、补缺失值，而是先从原始数据里
+                <mark>抽出真正要用的部分</mark>，这叫数据提取。
+              </p>
+            </article>
+
+            <article class="logic-box kill">
+              <h3>秒杀口诀</h3>
+              <p>
+                看到“原始数据复杂 + 无用记录多”，脑子里直接翻译成：
+                <mark>从里面挑有用的</mark>，选 B 数据提取。
+              </p>
+            </article>
+          </section>
+
+          <section class="memory-stage" aria-label="记忆图">
+            <div class="visual">
+              <div class="data-pile" aria-label="复杂原始数据">
+                <div class="data-row noise"></div>
+                <div class="data-row useful"></div>
+                <div class="data-row noise"></div>
+                <div class="data-row"></div>
+                <div class="data-row useful"></div>
+              </div>
+
+              <div class="funnel" aria-label="数据提取漏斗">
+                <span>提取</span>
+                <div class="trash">丢掉无用记录</div>
+              </div>
+
+              <div class="clean-output">
+                <div class="output-card">
+                  <strong>有用数据</strong>
+                  <span>答案 B：数据提取</span>
+                </div>
+              </div>
+            </div>
+            <div class="caption">记忆画面：一堆杂乱记录过漏斗，只留下有用数据。</div>
+          </section>
+
+          <footer class="bottom-note">
+            <span class="bulb">记</span>
+            <span>清洗是“修脏数据”；提取是“挑有用数据”。这题选 B。</span>
+          </footer>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

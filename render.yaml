@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: review-card-studio
+    runtime: node
+    rootDir: review-card-studio
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    disk:
+      name: review-card-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: REVIEW_CARD_WEB_MODE
+        value: "true"
+      - key: REVIEW_CARD_STORAGE_DIR
+        value: /var/data
+      - key: REVIEW_CARD_ACCESS_PASSWORD
+        sync: false
+      - key: APINEBULA_BASE_URL
+        value: https://apinebula.com/v1
+      - key: APINEBULA_TEXT_MODEL
+        value: gpt-5.5
+      - key: APINEBULA_IMAGE_MODEL
+        value: gpt-image-2
+      - key: APINEBULA_API_KEY
+        sync: false
